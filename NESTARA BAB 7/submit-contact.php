@@ -1,0 +1,3 @@
+﻿<?php
+require_once __DIR__.'/config/database.php';
+try{$n=trim($_POST['name']??'');$email=strtolower(trim($_POST['email']??''));$phone=trim($_POST['phone']??'');$subject=trim($_POST['subject']??'');$msg=trim($_POST['message']??'');if(!$n||!filter_var($email,FILTER_VALIDATE_EMAIL)||!$subject||!$msg)throw new RuntimeException('Lengkapi seluruh data pesan.');$s=db()->prepare('INSERT INTO contact_messages(name,email,phone,subject,message) VALUES(?,?,?,?,?)');$s->execute([$n,$email,$phone,$subject,$msg]);header('Location: kontak.php?sent=1');exit;}catch(Throwable $x){http_response_code(400);echo '<meta charset="utf-8"><h1>Pesan belum berhasil dikirim</h1><p>'.htmlspecialchars($x->getMessage(),ENT_QUOTES,'UTF-8').'</p><a href="kontak.php">Kembali</a>';}
